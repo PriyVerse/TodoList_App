@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
+import Navbar from './components/navBar'
 import './App.css'
 
 function App() {
@@ -8,26 +9,24 @@ function App() {
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <Navbar/>
+      <div className="container mx-auto my-5 rounded-xl p-5 bg-slate-400">
+        <div className="addTodo">
+          <h2 className="text-lg font-bold">Add a Todo</h2>
+          <input type="text" className="bg-white" />
+          <button className='bg-slate-700 hover:bg-slate-900 p-2 py-1 text-sm font-bold text-white rounded-md mx-6'>Add</button>
+          <h2 className="text-lg font-bold">Your todos</h2>
+          <div className="todos">
+            <div className="todo flex">
+              <div className="text"></div>
+              <div className="buttons">
+                <button className="bg-slate-700 hover:bg-slate-900 p-2 py-1 text-sm font-bold text-white rounded-md mx-1">Add</button>
+                <button className="bg-slate-700 hover:bg-slate-900 p-2 py-1 text-sm font-bold text-white rounded-md mx-1">Delete</button>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
   )
 }
